@@ -46,5 +46,18 @@ Ongebruikt JavaScript kan de laadsnelheid van uw pagina vertragen:
 
 Lighthouse flags every JavaScript file with more than 20 kibibytes of unused code:
 
+Bekijk de volgende [Tooling.Report-tests](https://bundlers.tooling.report/) om erachter te komen of uw bundelfuncties ondersteunt die het gemakkelijker maken om ongebruikte code te vermijden of te verwijderen:
+
+[Code splitsen](https://bundlers.tooling.report/code-splitting/)
+[Eliminatie van ongebruikte codes](https://bundlers.tooling.report/transformations/dead-code/)
+[Ongebruikte geïmporteerde code](https://bundlers.tooling.report/transformations/dead-code-dynamic/)
 
 ## Diagnostische gegevens
+### Vermijd enorme netwerkpayloads - Totale grootte was 8.991 KiB
+### Zorg ervoor dat tekst zichtbaar blijft tijdens het laden van weblettertypen
+### Gebruikt geen passieve listeners om scrollprestaties te verbeteren
+### Afbeeldingselementen hebben geen expliciete width en height
+### Lever statische items met een efficiënt cachebeleid - 109 bronnen gevonden
+### Vermijd een overmatig grote DOM - 2.541 elementen
+### Primaire threadbewerkingen minimaliseren - 3,2 s
+### Verkort de JavaScript-uitvoeringstijd - 1,7 s
