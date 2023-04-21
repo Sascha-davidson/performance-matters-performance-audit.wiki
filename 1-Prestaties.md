@@ -127,9 +127,22 @@ Lighthouse gebruikt het volgende proces om gebeurtenislisteners te identificeren
 
 Lighthouse filtert luisteraars van verschillende hosts omdat u waarschijnlijk geen controle heeft over deze scripts. Er kunnen scripts van derden zijn die de scrolprestaties van uw pagina schaden, maar deze worden niet vermeld in uw Lighthouse-rapport.
 
+**Hoe gebeurtenislisteners passief te maken om de scrolprestaties te verbeteren**<br>
+Voeg een passieve vlag toe aan elke gebeurtenislistener die Lighthouse heeft geïdentificeerd.
 
+Als u alleen browsers ondersteunt die passieve gebeurtenislistener ondersteunen, voegt u gewoon de vlag toe. Bijvoorbeeld:
+````js
+document.addEventListener('touchstart', onTouchStart, {passive: true});
+```
+
+Als u [oudere browsers ondersteunt die geen passieve gebeurtenislisteners ondersteunen](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#browser_compatibility), moet u [Feature Detection](https://github.com/WICG/EventListenerOptions/blob/gh-pages/explainer.md#feature-detection) of een polyfill gebruiken. Zie het gedeelte Functiedetectie van het uitlegdocument WICG Passive event listeners voor meer informatie.
 
 ### Afbeeldingselementen hebben geen expliciete width en height
+Stel een expliciete breedte en hoogte in voor afbeeldingselementen om opmaakverschuivingen te verminderen en CLS te verbeteren.
+
+
+
+
 ### Lever statische items met een efficiënt cachebeleid - 109 bronnen gevonden
 ### Vermijd een overmatig grote DOM - 2.541 elementen
 ### Primaire threadbewerkingen minimaliseren - 3,2 s
