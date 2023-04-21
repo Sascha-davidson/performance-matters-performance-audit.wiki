@@ -11,7 +11,7 @@ zoals je in de foto kan zien scoren ze niet goed. Op mobile als op desktop score
 2. Speed Index
 3. Total Blocking Time
 
-
+## Aanbeveling
 ### Geef afbeeldingen het juiste formaat
 Lever afbeeldingen met het juiste formaat om mobiele data te besparen en de laadtijd te verbeteren.
 
