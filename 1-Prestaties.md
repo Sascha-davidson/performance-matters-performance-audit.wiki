@@ -150,6 +150,8 @@ Moderne browsers stellen nu de standaard beeldverhouding van afbeeldingen in op 
 
 Voor meer informatie kan je deze bron bekijken: https://web.dev/optimize-cls/?utm_source=lighthouse&utm_medium=lr#images-without-dimensions
 
+
+## niet aan toe gekomen
 ### Lever statische items met een efficiënt cachebeleid - 109 bronnen gevonden
 ### Vermijd een overmatig grote DOM - 2.541 elementen
 ### Primaire threadbewerkingen minimaliseren - 3,2 s
