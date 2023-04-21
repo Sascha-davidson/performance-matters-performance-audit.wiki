@@ -115,6 +115,20 @@ Luisteraars met aanraak- en wielgebeurtenissen zijn handig voor het volgen van g
 **Browser-compatibiliteit**<br>
 De meeste browsers ondersteunen passieve gebeurtenislisteners. Zie [Browser compatibility] https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener#Browser_compatibility)
 
+**How the Lighthouse passive event listener audit fails**<br>
+Lighthouse markeert gebeurtenislisteners die het bladeren door pagina's kunnen vertragen:
+
+Lighthouse gebruikt het volgende proces om gebeurtenislisteners te identificeren die de scrolprestaties kunnen beïnvloeden:
+
+1. Verzamel alle gebeurtenislisteners op de pagina.
+2. Filter niet-aanraak- en niet-wielluisteraars uit.
+3. Filter luisteraars uit die preventDefault() aanroepen.
+4. Filter luisteraars uit die van een andere host zijn dan de pagina.
+
+Lighthouse filtert luisteraars van verschillende hosts omdat u waarschijnlijk geen controle heeft over deze scripts. Er kunnen scripts van derden zijn die de scrolprestaties van uw pagina schaden, maar deze worden niet vermeld in uw Lighthouse-rapport.
+
+
+
 ### Afbeeldingselementen hebben geen expliciete width en height
 ### Lever statische items met een efficiënt cachebeleid - 109 bronnen gevonden
 ### Vermijd een overmatig grote DOM - 2.541 elementen
