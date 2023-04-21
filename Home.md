@@ -54,10 +54,86 @@ Bekijk de volgende [Tooling.Report-tests](https://bundlers.tooling.report/) om e
 
 ## Diagnostische gegevens
 ### Vermijd enorme netwerkpayloads - Totale grootte was 8.991 KiB
+Grote netwerkpayloads kosten gebruikers effectief geld en hebben vaak lange laadtijden.
+
+Grote netwerkladingen zijn sterk gecorreleerd met lange laadtijden. Ze kosten gebruikers ook geld; gebruikers moeten bijvoorbeeld mogelijk betalen voor meer mobiele data. Het verkleinen van de totale grootte van de netwerkverzoeken van uw pagina is dus goed voor de ervaring van uw gebruikers op uw site en voor hun portemonnee.
+
+Lighthouse toont de totale grootte in kibibytes (KiB) van alle bronnen die door uw pagina worden opgevraagd. De grootste verzoeken worden eerst gepresenteerd: Op basis van HTTP-archiefgegevens ligt de mediane netwerkpayload tussen 1.700 en 1.900 KiB. Om de hoogste payloads naar boven te halen, markeert Lighthouse pagina's met een totaal aantal netwerkverzoeken van meer dan 5.000 KiB.
+
+**How to reduce payload size**<br>
+Probeer uw totale bytegrootte onder de 1.600 KiB te houden. Dit doel is gebaseerd op de hoeveelheid data die theoretisch kan worden gedownload op een 3G-verbinding terwijl toch een Time to Interactive van 10 seconden of minder wordt bereikt.
+
+Hier volgen enkele manieren om de payload klein te houden:
+
+* Stel verzoeken uit totdat ze nodig zijn. Zie het [PRPL-Pattern](https://web.dev/apply-instant-loading-with-prpl/) voor een mogelijke aanpak.
+* Optimaliseer verzoeken om zo klein mogelijk te zijn. Mogelijke technieken zijn:
+   * [Minify and compress network payloads.](https://web.dev/reduce-network-payloads-using-text-compression/).
+   * [Use WebP instead of JPEG or PNG for your images.](https://web.dev/serve-images-webp/).
+   * [Set the compression level of JPEG images to 85.](https://web.dev/use-imagemin-to-compress-images/).
+* Cacheverzoeken zodat de pagina de bronnen niet opnieuw downloadt bij herhaalde bezoeken. (Zie de [Network reliability landing page](https://web.dev/reliable/) om te leren hoe caching werkt en hoe u dit kunt implementeren.)
+
 ### Zorg ervoor dat tekst zichtbaar blijft tijdens het laden van weblettertypen
+Gebruik de css-functie font-display om ervoor te zorgen dat tekst zichtbaar is voor gebruikers terwijl weblettertypen worden geladen.
+
+Fonts zijn vaak grote bestanden met langzame laadtijden. Sommige browsers verbergen tekst totdat het lettertype wordt geladen, waardoor een [flits van onzichtbare tekst (FOIT)](https://web.dev/avoid-invisible-text/) ontstaat.
+
+Lighthouse flags any font URLs that may flash invisible text:
+
+**Hoe te voorkomen dat onzichtbare tekst wordt weergegeven**<br>
+De eenvoudigste manier om te voorkomen dat er onzichtbare tekst wordt weergegeven terwijl aangepaste lettertypen worden geladen, is door tijdelijk een systeemlettertype weer te geven. Door `font-display: swap` in uw `@font-face-stijl` op te nemen, kunt u FOIT in de meeste moderne browsers vermijden:
+
+```js
+@font-face {
+  font-family: 'Pacifico';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Pacifico Regular'), local('Pacifico-Regular'),
+    url(https://fonts.gstatic.com/s/pacifico/v12/FwZY7-Qmy14u9lezJ-6H6MmBp0u-.woff2)
+      format('woff2');
+  font-display: swap;
+}
+```
+
+De [font-display API](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display) specificeert hoe een font wordt weergegeven. swap vertelt de browser dat tekst die het lettertype gebruikt, onmiddellijk moet worden weergegeven met een systeemlettertype. Zodra het aangepaste lettertype klaar is, vervangt het het systeemlettertype. (Zie de post [Onzichtbare tekst vermijden tijdens laden](https://web.dev/avoid-invisible-text/) voor meer informatie.)
+
+**Weblettertypen vooraf laden**<br>
+Gebruik `<link rel="preload" as="font">` om uw lettertypebestanden eerder op te halen. Kom meer te weten:
+
+[Preload web fonts to improve loading speed (codelab)](https://web.dev/codelab-preload-web-fonts/)
+[Prevent layout shifting and flashes of invisibile text (FOIT) by preloading optional fonts](https://web.dev/preload-optional-fonts/)
+
+**Google-lettertypen**<br>
+Voeg de [parameter](https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/What_is_a_URL#basics_anatomy_of_a_url) `&display=swap` toe aan het einde van uw Google Fonts-URL:
+
+```js
+<link
+  href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap"
+  rel="stylesheet"
+/>
+```
+**Browser-ondersteuning**<br>
+Het is vermeldenswaard dat niet alle grote browsers `font-display: swap` ondersteunen, dus misschien moet je wat meer werk verzetten om het probleem met de onzichtbare tekst op te lossen.
+
 ### Gebruikt geen passieve listeners om scrollprestaties te verbeteren
+Overweeg je touch- en event-listeners te markeren als passive om de scrollprestaties van je pagina te verbeteren.
+
+Luisteraars met aanraak- en wielgebeurtenissen zijn handig voor het volgen van gebruikersinteracties en het creëren van aangepaste scrolervaringen, maar ze kunnen ook het scrollen door pagina's vertragen. Op dit moment kunnen browsers niet weten of een gebeurtenislistener scrollen verhindert, dus wachten ze altijd tot de listener klaar is met uitvoeren voordat ze door de pagina scrollen. Passieve gebeurtenislisteners lossen dit probleem op door u te laten aangeven dat een gebeurtenislistener scrollen nooit zal voorkomen.
+
+**Browser-compatibiliteit**<br>
+De meeste browsers ondersteunen passieve gebeurtenislisteners. Zie [Browser compatibility] https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener#Browser_compatibility)
+
 ### Afbeeldingselementen hebben geen expliciete width en height
 ### Lever statische items met een efficiënt cachebeleid - 109 bronnen gevonden
 ### Vermijd een overmatig grote DOM - 2.541 elementen
 ### Primaire threadbewerkingen minimaliseren - 3,2 s
 ### Verkort de JavaScript-uitvoeringstijd - 1,7 s
+### Doorlinken van kritieke verzoeken voorkomen - 1 keten gevonden
+### Markeringen en metingen voor gebruikerstiming - 1 gebruikerstiming
+### Houd het aantal verzoeken laag en de overdrachtsgrootte klein - 134 verzoeken • 8.991 KiB
+### LCP-element (grootste weergave met content) - 1 element gevonden
+### Grote indelingsverschuivingen vermijden 5 elementen gevonden
+### Lange taken in de primaire thread vermijden 12 lange taken gevonden
+### Niet-samengestelde animaties vermijden 120 animatie-elementen gevonden
+
+## GESLAAGDE CONTROLES (20)
+dit zijn de dingen die goed door de controle is gegaan:
