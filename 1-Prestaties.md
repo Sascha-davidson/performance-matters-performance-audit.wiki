@@ -131,7 +131,7 @@ Lighthouse filtert luisteraars van verschillende hosts omdat u waarschijnlijk ge
 Voeg een passieve vlag toe aan elke gebeurtenislistener die Lighthouse heeft geïdentificeerd.
 
 Als u alleen browsers ondersteunt die passieve gebeurtenislistener ondersteunen, voegt u gewoon de vlag toe. Bijvoorbeeld:
-````js
+```js
 document.addEventListener('touchstart', onTouchStart, {passive: true});
 ```
 
