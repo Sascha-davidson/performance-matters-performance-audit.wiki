@@ -140,8 +140,15 @@ Als u [oudere browsers ondersteunt die geen passieve gebeurtenislisteners onders
 ### Afbeeldingselementen hebben geen expliciete width en height
 Stel een expliciete breedte en hoogte in voor afbeeldingselementen om opmaakverschuivingen te verminderen en CLS te verbeteren.
 
+Samenvatting: voeg altijd `width` & `height` toe aan uw afbeeldingen en video-elementen. U kunt ook de vereiste ruimte reserveren met vakken voor CSS-beeldverhoudingen. Deze aanpak zorgt ervoor dat de browser de juiste hoeveelheid ruimte in het document kan toewijzen terwijl de afbeelding wordt geladen.
 
+Moderne browsers stellen nu de standaard beeldverhouding van afbeeldingen in op basis van de width en height van een afbeelding, dus het is waardevol om deze in te stellen om lay-outverschuivingen te voorkomen. Dankzij de CSS-werkgroep hoeven ontwikkelaars alleen de breedte en hoogte in te stellen zoals normaal: 
+```js
+<!-- set a 640:360 i.e a 16:9 - aspect ratio -->
+<img src="puppy.jpg" width="640" height="360" alt="Puppy with balloons" />
+```
 
+Voor meer informatie kan je deze bron bekijken: https://web.dev/optimize-cls/?utm_source=lighthouse&utm_medium=lr#images-without-dimensions
 
 ### Lever statische items met een efficiënt cachebeleid - 109 bronnen gevonden
 ### Vermijd een overmatig grote DOM - 2.541 elementen
@@ -154,6 +161,3 @@ Stel een expliciete breedte en hoogte in voor afbeeldingselementen om opmaakvers
 ### Grote indelingsverschuivingen vermijden 5 elementen gevonden
 ### Lange taken in de primaire thread vermijden 12 lange taken gevonden
 ### Niet-samengestelde animaties vermijden 120 animatie-elementen gevonden
-
-## GESLAAGDE CONTROLES (20)
-dit zijn de dingen die goed door de controle is gegaan:
